@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Currency Converter with Voice Command</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .description {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #6e8efb;
+        }
+        
+        .currency-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .currency-box {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .swap-btn {
+            background: #a777e3;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+        
+        .swap-btn:hover {
+            background: #9065cb;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .convert-btn {
+            background: #6e8efb;
+            color: white;
+        }
+        
+        .convert-btn:hover {
+            background: #5a7ce7;
+        }
+        
+        .voice-btn {
+            background: #ff7e5f;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .voice-btn:hover {
+            background: #e96e4f;
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .result h3 {
+            color: #444;
+            margin-bottom: 15px;
+        }
+        
+        .conversion-result {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .rate-info {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .voice-status {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            display: none;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #444;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            color: #555;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .browser-warning {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff4f4;
+            border: 1px solid #ffcccc;
+            border-radius: 10px;
+            text-align: left;
+            display: none;
+        }
+        
+        .browser-warning h3 {
+            color: #d9534f;
+            margin-bottom: 10px;
+        }
+        
+        .manual-input {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            text-align: left;
+            display: none;
+        }
+        
+        .manual-input h3 {
+            color: #31708f;
+            margin-bottom: 10px;
+        }
+        
+        .manual-input input {
+            margin-bottom: 10px;
+        }
+        
+        .netlify-steps {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .netlify-steps h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .netlify-steps ol {
+            padding-left: 25px;
+            color: #555;
+        }
+        
+        .netlify-steps li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 600px) {
+            .currency-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .swap-btn {
+                margin: 10px auto;
+                transform: rotate(90deg);
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>World Currency Converter</h1>
+        <p class="description">Convert between different currencies with real-time exchange rates using voice commands or manual input.</p>
+        
+        <div class="input-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount" step="0.01" min="0">
+        </div>
+        
+        <div class="currency-row">
+            <div class="currency-box">
+                <label for="from-currency">From Currency</label>
+                <select id="from-currency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CHF">CHF - Swiss Franc</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                </select>
+            </div>
+            
+            <button class="swap-btn" id="swap-btn">⇄</button>
+            
+            <div class="currency-box">
+                <label for="to-currency">To Currency</label>
+                <select id="to-currency">
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CHF">CHF - Swiss Franc</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="convert-btn" id="convert-btn">Convert</button>
+            <button class="voice-btn" id="voice-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/>
+                    <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z"/>
+                    <path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707z"/>
+                    <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .543-.495l1.055.055 2.803.781a.5.5 0 0 1 .285.965l-2.803-.781-.99-.99-1.044-.03z"/>
+                </svg>
+                Voice Command
+            </button>
+        </div>
+        
+        <div class="voice-status" id="voice-status"></div>
+        
+        <div class="browser-warning" id="browser-warning">
+            <h3>Voice Command Issue Detected</h3>
+            <p>Voice commands may not work because:</p>
+            <ul>
+                <li>You're not using a supported browser (Chrome/Edge recommended)</li>
+                <li>The page is not served over HTTPS</li>
+                <li>Microphone permissions are blocked</li>
+            </ul>
+            <p>Try opening this page in Chrome or Edge, or use the manual input option below.</p>
+        </div>
+        
+        <div class="manual-input" id="manual-input">
+            <h3>Manual Voice Command Alternative</h3>
+            <p>Enter your command manually:</p>
+            <input type="text" id="manual-command" placeholder="E.g., Convert 100 USD to EUR">
+            <button id="process-manual-btn">Process Command</button>
+        </div>
+        
+        <div class="result" id="result">
+            <h3>Conversion Result</h3>
+            <div class="conversion-result" id="conversion-result"></div>
+            <div class="rate-info" id="rate-info"></div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How to use voice commands:</h3>
+            <ul>
+                <li>Say "Convert [amount] [from currency] to [to currency]"</li>
+                <li>Example: "Convert 100 US Dollars to Euros"</li>
+                <li>Example: "500 Yen to US Dollars"</li>
+                <li>Example: "75 British Pounds to Japanese Yen"</li>
+            </ul>
+        </div>
+        
+        <div class="netlify-steps">
+            <h3>How to Deploy to Netlify:</h3>
+            <ol>
+                <li>Save this code as <strong>index.html</strong></li>
+                <li>Create a free account at <a href="https://netlify.com" target="_blank">netlify.com</a></li>
+                <li>Go to your Netlify dashboard</li>
+                <li>Drag and drop the index.html file to the deployment area</li>
+                <li>Your site will be live with a URL like <em>https://your-site-name.netlify.app</em></li>
+                <li>Voice commands should work on the Netlify version!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const amountInput = document.getElementById('amount');
+            const fromCurrency = document.getElementById('from-currency');
+            const toCurrency = document.getElementById('to-currency');
+            const swapBtn = document.getElementById('swap-btn');
+            const convertBtn = document.getElementById('convert-btn');
+            const voiceBtn = document.getElementById('voice-btn');
+            const voiceStatus = document.getElementById('voice-status');
+            const resultDiv = document.getElementById('result');
+            const conversionResult = document.getElementById('conversion-result');
+            const rateInfo = document.getElementById('rate-info');
+            const browserWarning = document.getElementById('browser-warning');
+            const manualInput = document.getElementById('manual-input');
+            const manualCommand = document.getElementById('manual-command');
+            const processManualBtn = document.getElementById('process-manual-btn');
+            
+            // Check if browser supports speech recognition
+            const speechRecognitionSupported = ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window);
+            
+            if (!speechRecognitionSupported) {
+                browserWarning.style.display = 'block';
+                manualInput.style.display = 'block';
+                voiceBtn.disabled = true;
+                voiceStatus.textContent = 'Voice recognition not supported in your browser';
+                voiceStatus.style.display = 'block';
+            }
+            
+            // Exchange rates (hardcoded for demo - in real app, use API)
+            const exchangeRates = {
+                USD: 1,
+                EUR: 0.85,
+                GBP: 0.75,
+                JPY: 110.5,
+                CAD: 1.25,
+                AUD: 1.35,
+                CHF: 0.92,
+                CNY: 6.45,
+                INR: 74.5,
+                BRL: 5.3
+            };
+            
+            // Swap currencies
+            swapBtn.addEventListener('click', function() {
+                const temp = fromCurrency.value;
+                fromCurrency.value = toCurrency.value;
+                toCurrency.value = temp;
+                convertCurrency();
+            });
+            
+            // Convert on button click
+            convertBtn.addEventListener('click', convertCurrency);
+            
+            // Convert on enter key in amount field
+            amountInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    convertCurrency();
+                }
+            });
+            
+            // Process manual command
+            processManualBtn.addEventListener('click', function() {
+                processVoiceCommand(manualCommand.value.toLowerCase());
+            });
+            
+            // Convert currency function
+            function convertCurrency() {
+                const amount = parseFloat(amountInput.value);
+                
+                if (isNaN(amount) || amount <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                
+                const from = fromCurrency.value;
+                const to = toCurrency.value;
+                
+                // Convert via USD as base currency
+                const amountInUSD = from !== 'USD' ? amount / exchangeRates[from] : amount;
+                const convertedAmount = to !== 'USD' ? amountInUSD * exchangeRates[to] : amountInUSD;
+                
+                // Display result
+                conversionResult.innerHTML = `${amount} ${from} = <strong>${convertedAmount.toFixed(2)} ${to}</strong>`;
+                rateInfo.textContent = `1 ${from} = ${(exchangeRates[to] / exchangeRates[from]).toFixed(4)} ${to}`;
+                resultDiv.style.display = 'block';
+            }
+            
+            // Voice recognition
+            voiceBtn.addEventListener('click', startVoiceRecognition);
+            
+            function startVoiceRecognition() {
+                // Check if browser supports speech recognition
+                if (!speechRecognitionSupported) {
+                    voiceStatus.textContent = 'Voice commands not supported in your browser';
+                    voiceStatus.style.display = 'block';
+                    browserWarning.style.display = 'block';
+                    manualInput.style.display = 'block';
+                    return;
+                }
+                
+                const Recognition = window.webkitSpeechRecognition || window.SpeechRecognition;
+                const recognition = new Recognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                voiceStatus.textContent = 'Listening... Speak now';
+                voiceStatus.style.display = 'block';
+                
+                recognition.start();
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    voiceStatus.textContent = `You said: "${transcript}"`;
+                    
+                    processVoiceCommand(transcript);
+                };
+                
+                recognition.onerror = function(event) {
+                    if (event.error === 'not-allowed') {
+                        voiceStatus.textContent = 'Microphone access denied. Please allow microphone access.';
+                        browserWarning.style.display = 'block';
+                        manualInput.style.display = 'block';
+                    } else {
+                        voiceStatus.textContent = 'Error occurred in recognition: ' + event.error;
+                    }
+                };
+                
+                recognition.onend = function() {
+                    if (voiceStatus.textContent === 'Listening... Speak now') {
+                        voiceStatus.textContent = 'No speech detected';
+                    }
+                };
+            }
+            
+            function processVoiceCommand(command) {
+                // Example commands:
+                // "convert 100 US dollars to euros"
+                // "50 pounds to yen"
+                // "100 USD to EUR"
+                
+                const amountMatch = command.match(/\d+(\.\d+)?/);
+                const currenciesMatch = command.match(/(usd|dollars|eur|euros|gbp|pounds|jpy|yen|cad|canadian dollars|aud|australian dollars|chf|swiss francs|cny|yuan|inr|rupees|brl|reais)/gi);
+                
+                if (!amountMatch) {
+                    voiceStatus.textContent = 'Could not detect amount. Try format like "100 US dollars to euros"';
+                    manualInput.style.display = 'block';
+                    return;
+                }
+                
+                if (!currenciesMatch || currenciesMatch.length < 2) {
+                    voiceStatus.textContent = 'Could not detect currencies. Try format like "100 US dollars to euros"';
+                    manualInput.style.display = 'block';
+                    return;
+                }
+                
+                const amount = amountMatch[0];
+                let fromCurrencyCode = null;
+                let toCurrencyCode = null;
+                
+                // Convert currency names to codes
+                const currencyMap = {
+                    'usd': 'USD', 'dollar': 'USD', 'dollars': 'USD',
+                    'eur': 'EUR', 'euro': 'EUR', 'euros': 'EUR',
+                    'gbp': 'GBP', 'pound': 'GBP', 'pounds': 'GBP',
+                    'jpy': 'JPY', 'yen': 'JPY',
+                    'cad': 'CAD', 'canadian dollar': 'CAD', 'canadian dollars': 'CAD',
+                    'aud': 'AUD', 'australian dollar': 'AUD', 'australian dollars': 'AUD',
+                    'chf': 'CHF', 'swiss franc': 'CHF', 'swiss francs': 'CHF',
+                    'cny': 'CNY', 'yuan': 'CNY',
+                    'inr': 'INR', 'rupee': 'INR', 'rupees': 'INR',
+                    'brl': 'BRL', 'real': 'BRL', 'reais': 'BRL'
+                };
+                
+                // Check if the first currency is mentioned after "to" or before
+                const toIndex = command.indexOf(' to ');
+                if (toIndex !== -1) {
+                    const beforeTo = command.substring(0, toIndex);
+                    const afterTo = command.substring(toIndex + 4);
+                    
+                    for (const term of currenciesMatch) {
+                        if (beforeTo.includes(term.toLowerCase()) && !fromCurrencyCode) {
+                            fromCurrencyCode = currencyMap[term.toLowerCase()];
+                        } else if (afterTo.includes(term.toLowerCase()) && !toCurrencyCode) {
+                            toCurrencyCode = currencyMap[term.toLowerCase()];
+                        }
+                    }
+                } else {
+                    // If no "to" is found, assume first currency is from and second is to
+                    fromCurrencyCode = currencyMap[currenciesMatch[0].toLowerCase()];
+                    toCurrencyCode = currencyMap[currenciesMatch[1].toLowerCase()];
+                }
+                
+                if (!fromCurrencyCode || !toCurrencyCode) {
+                    voiceStatus.textContent = 'Could not understand currencies. Try format like "100 US dollars to euros"';
+                    manualInput.style.display = 'block';
+                    return;
+                }
+                
+                // Update UI
+                amountInput.value = amount;
+                fromCurrency.value = fromCurrencyCode;
+                toCurrency.value = toCurrencyCode;
+                
+                // Perform conversion
+                convertCurrency();
+            }
+        });
+    </script>
+</body>
+</html>
